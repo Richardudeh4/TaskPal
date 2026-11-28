@@ -1,0 +1,153 @@
+@import 'tailwindcss';
+
+@theme {
+  --color-bg: #f7f8fa;
+  --color-surface: #ffffff;
+  --color-surface-muted: #f1f5f9;
+  --color-text: #0f172a;
+  --color-text-dim: #475569;
+  --color-text-faint: #5e6e82;
+  --color-hairline: #e2e8f0;
+  --color-border: #cbd5e1;
+  --color-brand: #0f766e;
+  --color-brand-pressed: #115e59;
+  --color-brand-bright: #14b8a6;
+  --color-brand-tint: #ccfbf1;
+  --color-brand-soft: #f0fdfa;
+  --color-sky: #7dd3fc;
+
+  --font-serif: 'Instrument Serif', ui-serif, Georgia, serif;
+  --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif;
+
+  --radius-sm: 12px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+
+  --shadow-card: 0 1px 2px rgba(15, 23, 42, 0.06), 0 4px 16px rgba(15, 23, 42, 0.05);
+  --shadow-raised: 0 8px 30px rgba(15, 23, 42, 0.12);
+  --shadow-glow: 0 6px 20px rgba(15, 118, 110, 0.28);
+
+  --ease-out-expo: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@layer base {
+  html {
+    background: var(--color-bg);
+    color: var(--color-text);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  body {
+    margin: 0;
+    min-height: 100svh;
+  }
+  ::selection {
+    background: var(--color-brand-tint);
+    color: var(--color-text);
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-brand);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+}
+
+/* Lenis */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+/* Hero aurora */
+@keyframes aurora-a {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(-8%, 6%, 0) scale(1.08); }
+}
+@keyframes aurora-b {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1.05); }
+  50% { transform: translate3d(10%, -5%, 0) scale(0.95); }
+}
+.aurora-a { animation: aurora-a 13s ease-in-out infinite; }
+.aurora-b { animation: aurora-b 17s ease-in-out infinite; }
+
+@keyframes scroll-cue {
+  0% { transform: translateY(-4px); opacity: 0; }
+  20% { opacity: 1; }
+  80% { opacity: 1; }
+  100% { transform: translateY(36px); opacity: 0; }
+}
+.scroll-cue { animation: scroll-cue 2.2s var(--ease-out-expo) infinite; }
+
+@keyframes card-in {
+  from { opacity: 0; transform: translateY(14px); filter: blur(6px); }
+  to { opacity: 1; transform: none; filter: blur(0); }
+}
+.card-in { animation: card-in 0.9s var(--ease-out-expo) both; }
+
+@keyframes caret { 50% { opacity: 0; } }
+.caret { animation: caret 1s steps(1) infinite; }
+
+@keyframes dot-pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.25); }
+}
+.dot-pulse { animation: dot-pulse 2.4s ease-in-out infinite; }
+
+@keyframes day-on {
+  0%, 8% { background: var(--color-surface-muted); color: var(--color-text-faint); }
+  14%, 70% { background: var(--color-brand); color: #fff; }
+  80%, 100% { background: var(--color-surface-muted); color: var(--color-text-faint); }
+}
+.day-dot { animation: day-on 4.2s var(--ease-out-expo) infinite; }
+.paused .day-dot,
+.paused .dot-pulse { animation-play-state: paused; }
+
+/* Pro card: a teal light that travels around a 1.5px border */
+@property --angle {
+  syntax: '<angle>';
+  initial-value: 0deg;
+  inherits: false;
+}
+@keyframes border-spin { to { --angle: 360deg; } }
+.pro-border {
+  position: relative;
+  isolation: isolate;
+}
+.pro-border::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  padding: 1.5px;
+  border-radius: inherit;
+  background: conic-gradient(
+    from var(--angle),
+    rgba(20, 184, 166, 0.15) 0deg,
+    rgba(20, 184, 166, 0.15) 250deg,
+    #14b8a6 310deg,
+    #0f766e 340deg,
+    rgba(20, 184, 166, 0.15) 360deg
+  );
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  animation: border-spin 6s linear infinite;
+  pointer-events: none;
+  z-index: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+  }
+}
